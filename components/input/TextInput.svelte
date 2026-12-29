@@ -121,7 +121,7 @@
     display: none;
     left: var(--invalidBox-left, 0);
     top: var(--invalidBox-top, 100%);
-    color: var(--gray0);
+    color: var(--white);
     padding: var(--standard-padding);
     z-index: 1;
   }

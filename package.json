@@ -10,13 +10,26 @@
       "default": "./index.ts"
     },
     "./defaultTheme.css": "./styling/defaultTheme.css",
-    "./assets/*": "./assets/*"
+    "./assets/*": "./assets/*",
+    "./styling/*": "./styling/*"
   },
-  "files": ["index.ts", "components", "data", "theme", "styling", "utils", "assets"],
+  "files": [
+    "index.ts",
+    "components",
+    "data",
+    "theme",
+    "styling",
+    "utils",
+    "assets"
+  ],
   "peerDependencies": {
     "svelte": "^5.0.0"
   },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "svelte": "^5.60.2"
+  },
   "scripts": {
-    "gen-theme-vars": "node theme/generateThemeVariables.mjs"
+    "gen-theme-vars": "node theme/generateThemeVariables.mts"
   }
 }

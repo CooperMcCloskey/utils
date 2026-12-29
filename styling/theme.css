@@ -1,0 +1,42 @@
+/* Generated from ./theme/defaultTheme.json*/
+:root {
+  --light-background: #f7f0e1;
+  --light-white: #e8dfcd;
+  --light-gray1: #d4c9b6;
+  --light-gray2: #a69b85;
+  --light-gray3: #756b57;
+  --light-black: #1f1e1d;
+
+  --dark-background: #1d1c1f;
+  --dark-white: #292936;
+  --dark-gray1: #3b3b4f;
+  --dark-gray2: #4f4f69;
+  --dark-gray3: #8585a3;
+  --dark-black: #c2c2c9;
+
+  --red: #c85040;
+  --yellow: #c8b63f;
+  --blue: #504d61;
+  --green: #4d6158;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --background: var(--light-background);
+    --white: var(--light-white);
+    --gray1: var(--light-gray1);
+    --gray2: var(--light-gray2);
+    --gray3: var(--light-gray3);
+    --black: var(--light-black);
+  }
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: var(--dark-background);
+    --white: var(--dark-white);
+    --gray1: var(--dark-gray1);
+    --gray2: var(--dark-gray2);
+    --gray3: var(--dark-gray3);
+    --black: var(--dark-black);
+  }
+}

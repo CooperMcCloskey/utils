@@ -3,11 +3,11 @@ import { getActiveAccentColors, getActiveNeutralColors, theme } from "../../them
 import { toRGB } from "./conversion";
 import type { HexColor } from "./types";
 
-export function getTextColorOn(background: HexColor): "var(--gray0)" | "var(--gray4)" {
+export function getTextColorOn(background: HexColor): "var(--white)" | "var(--black)" {
   const white = getActiveNeutralColors().white;
   const black = getActiveNeutralColors().black;
   const lightText = contrastRatio(background, white) + 1 > contrastRatio(background, black);
-  return lightText ? "var(--gray0)" : "var(--gray4)";
+  return lightText ? "var(--white)" : "var(--black)";
 }
 
 export function applyBackgroundColor(background: HexColor): string{

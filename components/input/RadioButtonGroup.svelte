@@ -54,7 +54,7 @@
   }
   .tab input:checked + .tabLabel {
     background: var(--gray3);
-    color: var(--gray0);
+    color: var(--white);
   }
   .borderLeft{ border-left: var(--border-width) solid var(--gray3) }
   .borderBottom{ border-bottom: var(--border-width) solid var(--gray3) }
