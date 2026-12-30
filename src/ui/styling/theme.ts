@@ -1,6 +1,6 @@
-/* Generated from ./theme/defaultTheme.json*/
-import type { Theme } from "ui";
-export const theme: Theme = {
+/* Generated from ./src/ui/theme/defaultTheme.json*/
+import type { Theme } from "utils/ui";
+export const defaultTheme: Theme = {
   "colors": {
     "selectedSchemeType": "system",
     "type": "split",

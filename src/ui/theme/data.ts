@@ -1,6 +1,6 @@
 import { MediaQuery } from "svelte/reactivity";
-import { defaultTheme } from "../styling/defaultTheme";
 import type { AccentColorMap, ColorSchemeType, NeutralColorMap } from "./types";
+import { defaultTheme } from "../styling/theme";
 
 export let theme = defaultTheme
 

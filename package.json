@@ -1,17 +1,13 @@
 {
-  "name": "ui",
+  "name": "utils",
   "version": "0.1.0",
   "private": true,
   "type": "module",
   "exports": {
-    ".": {
-      "types": "./index.ts",
-      "svelte": "./index.ts",
-      "default": "./index.ts"
-    },
-    "./defaultTheme.css": "./styling/defaultTheme.css",
-    "./assets/*": "./assets/*",
-    "./styling/*": "./styling/*"
+    "./js": "./src/js/index.ts",
+    "./math": "./src/math/index.ts",
+    "./ui": "./src/ui/index.ts",
+    "./ui/styling/*": "./src/ui/styling/*"
   },
   "files": [
     "index.ts",
@@ -30,6 +26,6 @@
     "svelte": "^5.60.2"
   },
   "scripts": {
-    "gen-theme-vars": "node theme/generateThemeVariables.mts"
+    "gen-theme-vars": "node src/ui/theme/generateThemeVariables.mts"
   }
 }

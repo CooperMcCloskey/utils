@@ -12,8 +12,6 @@ export type * from "./data/colors/types";
 // Theme
 export * from "./theme/data";
 export type * from "./theme/types";
-export { defaultTheme } from "./styling/defaultTheme";
-
 // Utils
 export * from "./utils/formattings";
 export type * from "./utils/types";

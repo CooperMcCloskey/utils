@@ -2,10 +2,11 @@ import fs from "node:fs";
 import path from "node:path";
 import type { Theme } from "./types";
 
-let [input, outDir] = process.argv.slice(2);
+let [name, input, outDir] = process.argv.slice(2);
 
-input ??= "./theme/defaultTheme.json";
-outDir ??= "./styling";
+name ??= "theme"
+input ??= "./src/ui/theme/defaultTheme.json";
+outDir ??= "./src/ui/styling";
 
 //TODO: Remove
 function mapValues<K extends string, V, U>(obj: Record<K, V>, f: (v: V, k: K) => U): Record<K, U> {
@@ -59,8 +60,8 @@ ${dark}
 
 const jsOutput = 
 `/* Generated from ${input}*/
-import type { Theme } from "ui";
-export const theme: Theme = ${json.trim()} as const;
+import type { Theme } from "utils/ui";
+export const ${name}: Theme = ${json.trim()} as const;
 `
 
 fs.writeFileSync(path.join(outDir, `theme.css`), cssOutput);
