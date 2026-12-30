@@ -1,8 +1,12 @@
 import { MediaQuery } from "svelte/reactivity";
-import type { AccentColorMap, ColorSchemeType, NeutralColorMap } from "./types";
-import { defaultTheme } from "../styling/theme";
+import type { AccentColorMap, ColorSchemeType, NeutralColorMap, Theme } from "./types";
 
-export let theme = defaultTheme
+let theme: Theme = undefined!
+
+export function setTheme<T extends Theme>(t: T): T{
+  theme = t;
+  return t;
+}
 
 const systemSchemeTypeQuery = new MediaQuery("prefers-color-scheme: light");
 const getSystemSchemeType: ()=>ColorSchemeType = ()=>systemSchemeTypeQuery.current ? "light" : "dark";
