@@ -1,5 +1,5 @@
 import type { Attachment } from "svelte/attachments";
-import { getActiveAccentColors, getActiveNeutralColors, theme } from "../../theme/data";
+import { getActiveAccentColors, getActiveNeutralColors } from "../../theme/data";
 import { toRGB } from "./conversion";
 import type { HexColor } from "./types";
 

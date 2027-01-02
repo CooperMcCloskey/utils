@@ -3,6 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
+  "bin": {
+    "gen-theme": "./src/ui/theme/generateThemeVariables.mts"
+  },
   "exports": {
     "./js": "./src/js/index.ts",
     "./math": "./src/math/index.ts",
@@ -26,6 +29,6 @@
     "svelte": "^5.60.2"
   },
   "scripts": {
-    "gen-theme-vars": "node src/ui/theme/generateThemeVariables.mts"
+    "gen-theme-vars": "node src/ui/theme/generateThemeVariables.mts defaultTheme ./src/ui/theme/defaultTheme.json ./src/ui/styling"
   }
 }

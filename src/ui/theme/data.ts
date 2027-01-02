@@ -1,7 +1,7 @@
 import { MediaQuery } from "svelte/reactivity";
 import type { AccentColorMap, ColorSchemeType, NeutralColorMap, Theme } from "./types";
 
-let theme: Theme = undefined!
+export let theme: Theme = undefined!
 
 export function setTheme<T extends Theme>(t: T): T{
   theme = t;

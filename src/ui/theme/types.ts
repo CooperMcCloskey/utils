@@ -9,6 +9,10 @@ type RequiredAccentColors = "red";
 export type NeutralColorMap = Record<RequiredNeutralColors, HexColor> & Record<string, HexColor>
 export type AccentColorMap = Record<RequiredAccentColors, HexColor> & Record<string, HexColor>
 
+export type ThemeChild = {
+  extends: "string";
+}
+
 export type Theme = {
   colors: (
   | { type: "split", selectedSchemeType: SelectedColorSchemeType, light: NeutralColorMap, dark: NeutralColorMap } 

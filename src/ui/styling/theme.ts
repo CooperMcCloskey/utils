@@ -1,6 +1,6 @@
 /* Generated from ./src/ui/theme/defaultTheme.json*/
 import type { Theme } from "utils/ui";
-export const defaultTheme: Theme = {
+export const defaultTheme = {
   "colors": {
     "selectedSchemeType": "system",
     "type": "split",
@@ -27,4 +27,4 @@ export const defaultTheme: Theme = {
       "green": "#4d6158"
     }
   }
-} as const;
+} as const satisfies Theme & Record<string, unknown>;

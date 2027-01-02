@@ -1,22 +1,43 @@
+#!/usr/bin/env node
+
 import fs from "node:fs";
 import path from "node:path";
-import type { Theme } from "./types";
+import type { Theme, ThemeChild } from "./types";
+import { ObjectUtils } from "../../js/object.ts";
 
 let [name, input, outDir] = process.argv.slice(2);
 
 name ??= "theme"
-input ??= "./src/ui/theme/defaultTheme.json";
-outDir ??= "./src/ui/styling";
+input ??= "./src/lib/styling/theme.json"
+outDir ??= path.dirname(input);
 
-//TODO: Remove
-function mapValues<K extends string, V, U>(obj: Record<K, V>, f: (v: V, k: K) => U): Record<K, U> {
-  return Object.fromEntries((Object.entries(obj) as [K, V][]).map(([k, v]) => [k, f(v, k)])) as Record<K, U>;
+function loadTheme(): Theme{
+  const inputPath = path.resolve(input);
+  const json = fs.readFileSync(inputPath, "utf8");
+  const theme: Theme | ThemeChild = JSON.parse(json)!; // either a full theme or a partial theme that extends a base
+  if(!("extends" in theme)) return theme as Theme
+  
+  const {extends: _, ...childTheme} = {...theme};
+
+  const basePath = path.resolve(import.meta.dirname, "..", theme.extends);
+  const baseJson = fs.readFileSync(basePath, "utf8");
+  const baseTheme = JSON.parse(baseJson);
+
+  function merge(base: any, child: any): Theme{
+  const merged = base
+    if(typeof child === "object"){
+      for(const key in child){
+        const value = child[key] 
+        merged[key] = (typeof value === "object" && base[key] !== undefined) ? merge(base[key], value) : value
+      }
+    }
+    return merged
+  }
+
+  return merge(baseTheme, childTheme);
 }
 
-const inputPath = path.resolve(input);
-
-const json = fs.readFileSync(inputPath, "utf8");
-const theme: Theme = JSON.parse(json) 
+const theme: Theme = loadTheme();
 
 function kebab(key: string){ return key.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase() }
 function camel(s: string){ return s.replace(/[-_ ]+(\w)/g, (_, c) => c.toUpperCase()) }
@@ -38,8 +59,8 @@ cssOutput += formatCssVars(theme.colors.accents) + "\n";
 cssOutput += "}\n"
 
 if(theme.colors.type === "split"){
-  const light = formatCssVars(mapValues(theme.colors.light, (_, k)=>`var(--light-${kebab(k)})`), "", "    ")
-  const dark = formatCssVars(mapValues(theme.colors.dark, (_, k)=>`var(--dark-${kebab(k)})`), "", "    ")
+  const light = formatCssVars(ObjectUtils.mapValues(theme.colors.light, (k)=>`var(--light-${kebab(k)})`), "", "    ")
+  const dark = formatCssVars(ObjectUtils.mapValues(theme.colors.dark, (k)=>`var(--dark-${kebab(k)})`), "", "    ")
   
   //------
   cssOutput += 
@@ -61,7 +82,7 @@ ${dark}
 const jsOutput = 
 `/* Generated from ${input}*/
 import type { Theme } from "utils/ui";
-export const ${name}: Theme = ${json.trim()} as const;
+export const ${name} = ${JSON.stringify(theme, null, 2)} as const satisfies Theme & Record<string, unknown>;
 `
 
 fs.writeFileSync(path.join(outDir, `theme.css`), cssOutput);

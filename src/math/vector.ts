@@ -13,7 +13,8 @@ export class Vector {
 
   static add<V extends Vec>(a: V, b: V): V{ return a.map((_, i)=>a[i] + b[i]) as V }
   static subtract<V extends Vec>(a: V, b: V): V{ return a.map((_, i)=>a[i]-b[i]) as V }
-  static hadamard<V extends Vec>(a: V, b: V): V { return a.map((_, i)=>a[i]*b[i]) as V }
+  static elementwiseProduct<V extends Vec>(a: V, b: V): V { return a.map((_, i)=>a[i]*b[i]) as V }
+  static elementwiseDivision<V extends Vec>(a: V, b: V): V { return a.map((_, i)=>a[i]/b[i]) as V }
   static distance<V extends Vec>(a: V, b: V): number{ return this.norm(this.subtract(a,b)) }
   static midpoint<V extends Vec>(a: V, b: V): V{ return this.scale(this.add(a, b), 1/2) }
 
